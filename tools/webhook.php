@@ -103,11 +103,20 @@ $localData = [];
 if (file_exists($dataFile)) {
     $localData = json_decode(file_get_contents($dataFile), true) ?? [];
 }
+$repoDescription = $data['repository']['description'] ?? 'Standalone Windows desktop security utility for IT hardening and compliance with Abu Dhabi Healthcare Information and Cyber Security standards.';
 
+$releaseNotes = $release['body'] ?? 'No release notes provided.';
 $existingVersions = $localData[$repoPath]['versions'] ?? [];
 
+$newVersion = [
+    $tagName => [
+        'url' => $releaseUrl,
+        'notes' => $releaseNotes
+    ]
+];
+
 // Use array union operator (+) so the new tag always prepends and overwrites prior duplicates
-$updatedVersions = [$tagName => $releaseUrl] + $existingVersions;
+$updatedVersions = $newVersion + $existingVersions;
 $updatedVersions = array_slice($updatedVersions, 0, 4, true);
 
 $localData[$repoPath] = [
