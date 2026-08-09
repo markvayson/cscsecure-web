@@ -7,9 +7,14 @@
         "versions": {
             "v4.1.0": {
                 "url": "https://github.com/markvayson/CST/releases/tag/v4.1.0",
-                "notes": "Added multithreaded fast local disk search and FortiGate CLI Telnet management hardening."
+                "notes": "Added multithreaded fast local disk search."
             },
             "v4.0.0": {
+                "url": "https://github.com/markvayson/CST/releases/tag/v4.0.0",
+                "notes": "Integrated sidebar UI panel redesign and legacy SSL/TLS control cards."
+            },
+            
+            "v3.5.0": {
                 "url": "https://github.com/markvayson/CST/releases/tag/v4.0.0",
                 "notes": "Integrated sidebar UI panel redesign and legacy SSL/TLS control cards."
             }

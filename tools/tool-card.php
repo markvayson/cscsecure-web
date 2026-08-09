@@ -40,8 +40,8 @@
     <!-- Middle: Release Timeline -->
     <div class="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-slate-100 pt-4 lg:pt-0 lg:pl-8">
         <div class="text-xs font-semibold text-slate-900 uppercase tracking-wider mb-3">Release History</div>
-        <div class="relative pl-6 space-y-3 text-sm before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200">
-            <?php 
+        <div class="relative pl-6 space-y-3 text-sm before:absolute before:left-1 before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200">
+               <?php 
             $is_first = true;
             foreach($tool['versions'] as $version => $details): 
                 $link = is_array($details) ? ($details['url'] ?? '#') : $details;
