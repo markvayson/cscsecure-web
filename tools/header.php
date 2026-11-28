@@ -7,6 +7,6 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans antialiased">
+<body class="bg-[#0B132B] text-[#F1F5F9] min-h-screen flex flex-col font-sans antialiased">
     <!-- Main content wrapper that expands to push footer down -->
     <main class="flex-1">

@@ -43,11 +43,11 @@ $tools_list = [
         'download_url'   => $downloadUrl,
   'icon' => '<img src="../assets/cscsecure-icon.png" class="w-full h-full object-contain" alt="CSCsecure Icon">',
    'theme'          => [
-            'bg'       => 'bg-indigo-600',
-            'text'     => 'text-indigo-600',
-            'light_bg' => 'bg-indigo-50',
-            'border'   => 'border-indigo-100',
-            'shadow'   => 'shadow-indigo-500/20'
+            'bg'       => 'bg-[#389DED]',
+            'text'     => 'text-[#389DED]',
+            'light_bg' => 'bg-[#389DED]/10',
+            'border'   => 'border-[#389DED]/30',
+            'shadow'   => 'shadow-[#389DED]/20'
         ],
         'versions'       => $versions
     ]
@@ -62,18 +62,18 @@ $tools_list = [
         <!-- Title & Stats Row -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-                <h1 class="text-3xl font-bold text-slate-900 tracking-tight">Tools</h1>
-                <p class="text-slate-500 text-sm mt-1">Download our tools and view version history.</p>
+                <h1 class="text-3xl font-bold text-[#F1F5F9] tracking-tight">Tools</h1>
+                <p class="text-[#94A3B8] text-sm mt-1">Download our tools and view version history.</p>
             </div>
 
             <div class="flex items-center gap-4">
-                <div class="bg-white border border-slate-200 rounded-xl p-3.5 flex items-center gap-3.5 shadow-sm min-w-[180px]">
-                    <div class="p-2.5 bg-blue-50 text-blue-600 rounded-lg">
+                <div class="bg-[#0F172A] border border-[#1E293B] rounded-xl p-3.5 flex items-center gap-3.5 shadow-sm min-w-[180px]">
+                    <div class="p-2.5 bg-[#389DED]/15 text-[#389DED] rounded-lg">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
                     </div>
                     <div>
-                        <div class="text-xl font-bold text-slate-900 leading-none"><?= count($tools_list) ?></div>
-                        <div class="text-xs text-slate-500 mt-1">Tools Available</div>
+                        <div class="text-xl font-bold text-[#F1F5F9] leading-none"><?= count($tools_list) ?></div>
+                        <div class="text-xs text-[#94A3B8] mt-1">Tools Available</div>
                     </div>
                 </div>
             </div>
