@@ -23,12 +23,68 @@
 
         <!-- Latest Release Notes Callout Box -->
         <?php if(!empty($tool['latest_notes'])): ?>
-            <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs text-slate-600 space-y-1">
-                <div class="font-semibold text-slate-800 flex items-center gap-1.5">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                    <span>What's new in <?= $tool['latest_version'] ?>:</span>
+            <?php
+                $noteLines = preg_split('/\r\n|\r|\n/', trim($tool['latest_notes']));
+                $noteItems = [];
+                $noteParagraphs = [];
+                foreach ($noteLines as $line) {
+                    $trimmed = trim($line);
+                    if ($trimmed === '') {
+                        continue;
+                    }
+                    if (preg_match('/^#{1,6}\s+(.+)$/', $trimmed)) {
+                        // Skip markdown headings; the card already shows the version heading.
+                        continue;
+                    }
+                    if (preg_match('/^[-*]\s+\*\*(.+?)\*\*:?\s*(.*)$/', $trimmed, $m)) {
+                        $noteItems[] = ['label' => $m[1], 'text' => $m[2]];
+                        continue;
+                    }
+                    if (preg_match('/^[-*]\s+(.*)$/', $trimmed, $m)) {
+                        $noteItems[] = ['label' => '', 'text' => $m[1]];
+                        continue;
+                    }
+                    $noteParagraphs[] = $trimmed;
+                }
+            ?>
+            <div class="bg-gradient-to-br from-slate-50 to-white border border-slate-200 rounded-xl p-4 shadow-sm">
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 shrink-0">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                        </svg>
+                    </span>
+                    <div>
+                        <p class="text-sm font-semibold text-slate-900 leading-tight">What's new in <?= htmlspecialchars($tool['latest_version']) ?></p>
+                        <p class="text-[11px] text-slate-500">Latest release highlights</p>
+                    </div>
                 </div>
-                <p class="leading-normal whitespace-pre-line text-slate-500 pl-3"><?= htmlspecialchars($tool['latest_notes']) ?></p>
+
+                <?php if (!empty($noteItems)): ?>
+                    <ul class="space-y-2.5">
+                        <?php foreach ($noteItems as $item): ?>
+                            <li class="flex items-start gap-2.5 text-sm">
+                                <span class="mt-1.5 w-1.5 h-1.5 rounded-full <?= htmlspecialchars($tool['theme']['bg']) ?> shrink-0"></span>
+                                <div class="min-w-0">
+                                    <?php if (!empty($item['label'])): ?>
+                                        <span class="font-semibold text-slate-800"><?= htmlspecialchars($item['label']) ?>:</span>
+                                        <span class="text-slate-600"><?= htmlspecialchars($item['text']) ?></span>
+                                    <?php else: ?>
+                                        <span class="text-slate-600"><?= htmlspecialchars($item['text']) ?></span>
+                                    <?php endif; ?>
+                                </div>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php endif; ?>
+
+                <?php if (!empty($noteParagraphs)): ?>
+                    <div class="<?= !empty($noteItems) ? 'mt-3 pt-3 border-t border-slate-100' : '' ?> space-y-1">
+                        <?php foreach ($noteParagraphs as $paragraph): ?>
+                            <p class="text-sm leading-relaxed text-slate-600"><?= htmlspecialchars($paragraph) ?></p>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
             </div>
         <?php endif; ?>
 
