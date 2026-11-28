@@ -13,5 +13,24 @@
             </div>
         </div>
     </footer>
+    <script>
+    (() => {
+        const items = document.querySelectorAll('.reveal');
+        if (!items.length) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            items.forEach(el => el.classList.add('is-visible'));
+            return;
+        }
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+        items.forEach(el => obs.observe(el));
+    })();
+    </script>
 </body>
 </html>

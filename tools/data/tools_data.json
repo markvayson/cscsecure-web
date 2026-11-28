@@ -7,18 +7,22 @@
         "versions": {
             "v6.4": {
                 "url": "https://github.com/markvayson/CST/releases/tag/v6.4",
+                "download_url": "https://github.com/markvayson/CST/releases/download/v6.4/CSCsecure.exe",
                 "notes": "## What's new in v6.4\n\n- **Large Files tool**: Scan selected drives to find files larger than 1 GB, open their folder, or permanently delete them with app password confirmation.\n- **Event Log Setup tool**: Check the 4 main Windows event logs, apply safe defaults (1 GB max, overwrite as needed), clear oversized logs when needed, and open Event Viewer.\n- **Cleaner dialog layout**: Improved dark theme, readable text, and better spacing in the new tool windows."
             },
             "v6.3": {
                 "url": "https://github.com/markvayson/CST/releases/tag/v6.3",
+                "download_url": "https://github.com/markvayson/CST/releases/download/v6.3/CSCsecure.exe",
                 "notes": "## What's new in v6.3\n\n- **Faster Office 2024 install from shared folder**: If `OfficeDeploymentTool.exe` is in the same folder as `CSCsecure.exe`, the app uses it instead of downloading it again.\n- **Automatic fallback**: If the local Office Deployment Tool is missing or cannot be copied, CSCsecure downloads it from Microsoft like before."
             },
             "v6.2": {
                 "url": "https://github.com/markvayson/CST/releases/tag/v6.2",
+                "download_url": "https://github.com/markvayson/CST/releases/download/v6.2/CSCsecure.exe",
                 "notes": "## What's new in v6.2\n\n- **Auto update check**: CSCsecure checks for new updates once a day.\n- **Check for Updates button**: You can manually check for updates anytime.\n- **Update popup**: Shows the new version, date, and what changed.\n- **Easy install**: Click Update Now to download and install the new version.\n- **Cleaner layout**: System Controls are now in 2 columns and easier to read."
             },
             "v6.1": {
                 "url": "https://github.com/markvayson/CST/releases/tag/v6.1",
+                "download_url": "https://github.com/markvayson/CST/releases/download/v6.1/CSCsecure.exe",
                 "notes": "+ Fixed Office 2024 button detecting Office after uninstall by ignoring stale Click-to-Run/MSI registry entries\n+ Added startup notice before launching Office 2024 installer (UAC/admin prompt feedback)"
             }
         }
