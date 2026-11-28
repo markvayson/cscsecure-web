@@ -36,11 +36,11 @@
                         // Skip markdown headings; the card already shows the version heading.
                         continue;
                     }
-                    if (preg_match('/^[-*]\s+\*\*(.+?)\*\*:?\s*(.*)$/', $trimmed, $m)) {
+                    if (preg_match('/^[-*+]\s+\*\*(.+?)\*\*:?\s*(.*)$/', $trimmed, $m)) {
                         $noteItems[] = ['label' => $m[1], 'text' => $m[2]];
                         continue;
                     }
-                    if (preg_match('/^[-*]\s+(.*)$/', $trimmed, $m)) {
+                    if (preg_match('/^[-*+]\s+(.*)$/', $trimmed, $m)) {
                         $noteItems[] = ['label' => '', 'text' => $m[1]];
                         continue;
                     }

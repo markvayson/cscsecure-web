@@ -10,7 +10,5 @@ yarn-error.log*
 # OS generated files
 Thumbs.db
 Desktop.ini
-
-tools/data/tools_data.json
 # Ignore PHP GitHub Cache files
 cache_*.json
